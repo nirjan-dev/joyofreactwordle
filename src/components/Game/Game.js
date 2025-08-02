@@ -3,6 +3,7 @@ import PlayerInput from "../PlayerInput";
 import PlayerGuessList from "../PlayerGuessList";
 import { sample } from "../../utils";
 import { WORDS } from "../../data";
+import { checkGuess } from "../../game-helpers";
 
 // Pick a random word on every pageload.
 const answer = sample(WORDS);
@@ -16,6 +17,7 @@ function Game() {
     const newGuess = {
       id: crypto.randomUUID(),
       value: guess,
+      result: checkGuess(guess, answer),
     };
 
     const newPlayerGuesses = [...playerGuesses];

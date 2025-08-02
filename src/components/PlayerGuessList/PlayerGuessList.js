@@ -5,9 +5,13 @@ import { NUM_OF_GUESSES_ALLOWED } from "../../constants";
 function PlayerGuessList({ guesses }) {
   const guessSlots = range(0, NUM_OF_GUESSES_ALLOWED);
   return (
-    <div class="guess-results">
+    <div className="guess-results">
       {guessSlots.map((i) => (
-        <Guess key={i} attemptedGuess={guesses[i]?.value} />
+        <Guess
+          key={i}
+          attemptedGuess={guesses[i]?.value}
+          guessResult={guesses[i]?.result}
+        />
       ))}
     </div>
   );
