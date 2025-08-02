@@ -3,11 +3,6 @@ import React from "react";
 function PlayerInput({ onGuessSubmit }) {
   const [guess, setGuess] = React.useState("");
 
-  function handleGuessChange(newValue) {
-    const formattedValue = newValue.toUpperCase();
-    setGuess(formattedValue);
-  }
-
   function handleSubmit(e) {
     e.preventDefault();
     if (guess.length !== 5) {
@@ -15,7 +10,7 @@ function PlayerInput({ onGuessSubmit }) {
       return;
     }
 
-    onGuessSubmit(guess);
+    onGuessSubmit(guess.toUpperCase());
     setGuess("");
   }
   return (
@@ -25,7 +20,10 @@ function PlayerInput({ onGuessSubmit }) {
         id="guess-input"
         type="text"
         value={guess}
-        onChange={(e) => handleGuessChange(e.target.value)}
+        onChange={(e) => setGuess(e.target.value)}
+        style={{
+          textTransform: "uppercase",
+        }}
         pattern="\w{5}"
         required
         title="5 letter word guess"
