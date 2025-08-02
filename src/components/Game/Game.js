@@ -26,8 +26,8 @@ function Game() {
 
   return (
     <>
-      <PlayerInput onGuessSubmit={addPlayerGuess} />
       <PlayerGuessList guesses={playerGuesses} />
+      <PlayerInput onGuessSubmit={addPlayerGuess} />
     </>
   );
 }

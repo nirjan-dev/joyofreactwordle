@@ -1,12 +1,13 @@
 import React from "react";
-
+import Guess from "../Guess";
+import { range } from "../../utils";
+import { NUM_OF_GUESSES_ALLOWED } from "../../constants";
 function PlayerGuessList({ guesses }) {
+  const guessSlots = range(0, NUM_OF_GUESSES_ALLOWED);
   return (
     <div class="guess-results">
-      {guesses.map((guess) => (
-        <p key={guess.id} className="guess">
-          {guess.value}
-        </p>
+      {guessSlots.map((i) => (
+        <Guess key={i} attemptedGuess={guesses[i]?.value} />
       ))}
     </div>
   );
