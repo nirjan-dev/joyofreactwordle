@@ -1,5 +1,6 @@
 import React from "react";
 import PlayerInput from "../PlayerInput";
+import PlayerGuessList from "../PlayerGuessList";
 import { sample } from "../../utils";
 import { WORDS } from "../../data";
 
@@ -9,9 +10,24 @@ const answer = sample(WORDS);
 console.info({ answer });
 
 function Game() {
+  const [playerGuesses, setPlayerGuesses] = React.useState([]);
+
+  function addPlayerGuess(guess) {
+    const newGuess = {
+      id: crypto.randomUUID(),
+      value: guess,
+    };
+
+    const newPlayerGuesses = [...playerGuesses];
+    newPlayerGuesses.push(newGuess);
+
+    setPlayerGuesses(newPlayerGuesses);
+  }
+
   return (
     <>
-      <PlayerInput />
+      <PlayerInput onGuessSubmit={addPlayerGuess} />
+      <PlayerGuessList guesses={playerGuesses} />
     </>
   );
 }

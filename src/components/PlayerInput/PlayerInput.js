@@ -1,6 +1,6 @@
 import React from "react";
 
-function PlayerInput() {
+function PlayerInput({ onGuessSubmit }) {
   const [guess, setGuess] = React.useState("");
 
   function handleGuessChange(newValue) {
@@ -14,7 +14,8 @@ function PlayerInput() {
       alert("Please enter a 5 letter guess");
       return;
     }
-    console.log(guess);
+
+    onGuessSubmit(guess);
     setGuess("");
   }
   return (
